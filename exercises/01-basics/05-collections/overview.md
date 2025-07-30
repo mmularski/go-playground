@@ -47,12 +47,22 @@ slice = append(slice, 6, 7, 8)
 
 // Slicing
 first3 := slice[:3]   // First 3 elements
-last3 := slice[7:]    // Last 3 elements
+last3 := slice[len(slice)-3:]  // Last 3 elements (if slice has 3+ elements)
 middle := slice[3:7]  // Middle elements
+fromIndex5 := slice[5:]  // From index 5 to end
 
 // Length and capacity
-length := len(slice)
-capacity := cap(slice)
+length := len(slice)    // Number of elements in slice
+capacity := cap(slice)  // Maximum size without reallocation
+
+// Length vs Capacity example
+slice := make([]int, 3, 5)  // length=3, capacity=5
+fmt.Printf("Length: %d, Capacity: %d\n", len(slice), cap(slice))
+// Output: Length: 3, Capacity: 5
+
+slice = append(slice, 10)  // length=4, capacity=5
+slice = append(slice, 20)  // length=5, capacity=5
+slice = append(slice, 30)  // length=6, capacity=10 (doubled!)
 ```
 
 ### Slice Best Practices
