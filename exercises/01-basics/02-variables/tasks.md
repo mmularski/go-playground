@@ -80,4 +80,3 @@ You should see output showing the results of each task, demonstrating:
 - Constants usage
 - Variable scope examples
 - A working calculator
-```
